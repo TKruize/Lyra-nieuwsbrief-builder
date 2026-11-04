@@ -1,144 +1,144 @@
 [
   {
     "date": "2026-11-04",
-    "name": "Nieuwe ontvangsten: ASN en ontvangstorders",
-    "text": "Plan en registreer inkomende goederen met vooraankondigingen (ASN) en ontvangstorders. Scan binnen, routeer desgewenst via een staginglocatie, voeg foto’s en documenten toe en koppel ASN‑regels één-op-één. Klanten kunnen automatisch een melding krijgen bij aankomst en wanneer alles verwerkt is. Ook beschikbaar via import en in de (mobiele) app.",
+    "name": "ASN & ontvangstorders",
+    "text": "Ontvang leveringen gestructureerd met Advance Shipment Notices (ASN) en nieuwe Ontvangstorders. Scannen, toewijzen, VAL‑handelingen, meldingen naar klanten en importeren: alles in één duidelijke flow, ook mobiel. Dit geeft je vloer meer grip en voorkomt verrassingen bij ontvangst.",
     "link": null,
-    "image": "https://raw.githubusercontent.com/lyrawms/news-covers/main/covers/changelog/2026/2026-10-d6f61a52.png",
+    "image": "https://raw.githubusercontent.com/lyrawms/news-covers/main/covers/changelog/2026/2026-10-ec321975.png",
     "type": "feature"
   },
   {
     "date": "2026-11-04",
-    "name": "Nieuwe vervoerders: SkyMail en Statusweb",
-    "text": "Verzend direct via SkyMail en Statusweb. SkyMail kiest automatisch de juiste drager (o.a. PostNL/Bpost) op basis van de bestemming en levert labels als PDF; Statusweb ondersteunt meerdere zendingstypen met eigen instellingen.",
-    "link": null,
-    "image": null,
-    "type": "feature"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Nieuw dashboard en batch/pick‑inzichten",
-    "text": "Kies eenvoudig de periode (7/30/90 dagen) in de statistiekenbalk en profiteer van een strakkere, consistente weergave. Nieuwe KPI‑kaarten geven inzicht in wachtrijen, presetgebruik, bulkverzending, doorstroom en het gebruik van pickkarren en containers. Cijfers voor client‑gebruikers worden correct afgeschermd.",
+    "name": "Nieuw dashboard",
+    "text": "Een overzichtelijker dashboard met statistieken op één rij, direct de periode wisselen en een nieuwsstrip met de laatste Lyra‑updates. Nieuwe batch- en pickinzichten laten precies zien waar werk zich ophoopt en of je de cut‑off gaat halen.",
     "link": null,
     "image": null,
     "type": "feature"
   },
   {
     "date": "2026-11-04",
-    "name": "Landmark uitgebreid met Royal Mail en PostNord",
-    "text": "Kies nu ook Royal Mail (VK) en PostNord (Zweden) ship‑methoden binnen Landmark, zodat je beter aansluit op je bestemmingen.",
+    "name": "Nieuwe vervoerders",
+    "text": "Statusweb en Skymail zijn toegevoegd als verzendopties. Zo heb je meer keuze om per bestemming en service het beste tarief en label te kiezen.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Webshop weergave",
+    "text": "Webshop‑klanten zien voortaan een eigen, slimmere interface: ‘brands’ i.p.v. fulfilmentklanten en alleen de modules die bij het webshop‑plan horen. Dit maakt het werken overzichtelijker voor teams die zelf verkopen.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Batch toewijzing & timing",
+    "text": "Preset‑triggers kunnen nu automatisch een gebruiker aan nieuwe batches toewijzen, en ‘alleen op weekdagen’ wordt nu netjes gerespecteerd. Zo stuur je werkstromen scherper zonder handwerk in het weekend.",
     "link": null,
     "image": null,
     "type": "improvement"
   },
   {
     "date": "2026-11-04",
-    "name": "Sneller retouren boeken",
-    "text": "Bij een lege retour kun je meteen een hoeveelheid invullen. De retourenlijst toont nu een notitie‑icoon en de mobiele app laat verwerkte retouren en foto’s zien. Via Returnless kan desnoods een lege retour worden aangemaakt als de originele order ontbreekt (wanneer producten herkend zijn).",
-    "link": null,
-    "image": null,
-    "type": "improvement"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Nieuwe kolommen en filters in Orders en Picklijsten",
-    "text": "Filter overzichten op verzenddatum (na/voor) en voeg optioneel de kolom ‘Plaats’ toe. Zo vind je sneller de juiste zendingen.",
-    "link": null,
-    "image": null,
-    "type": "improvement"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Verwachte voorraad inzichtelijk",
-    "text": "Voeg de kolom ‘Verwachte voorraad’ toe aan de productlijst en lees dezelfde waarde nu ook via de products‑API. Handig om inkomende inkoop en levertijden te plannen.",
-    "link": null,
-    "image": null,
-    "type": "improvement"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Betere batchvoortgang en uitsluitingen",
-    "text": "Producten die van batches zijn uitgesloten verschijnen niet meer in de batch of status. Batches gaan automatisch door naar voltooid of verzonden zodra alle picklijsten zover zijn, en lege batches worden netjes afgesloten.",
+    "name": "Batches zonder uitgesloten producten",
+    "text": "Producten die je hebt uitgesloten voor batches (zoals verpakkingsmateriaal) verschijnen niet meer in de batchlijst en tellen niet mee voor de batchstatus. Dit voorkomt vastlopers en foutieve ‘picked’ tellers.",
     "link": null,
     "image": null,
     "type": "fix"
   },
   {
     "date": "2026-11-04",
-    "name": "Preset‑triggers: toewijzen aan gebruiker en weekdagen",
-    "text": "Laat batchpresets automatisch aan een specifieke gebruiker toewijzen en laat tijdtriggers alleen op werkdagen lopen als je dat instelt. De toewijzing wordt in de batchhistorie gelogd.",
+    "name": "Retouren sneller toevoegen",
+    "text": "Bij een lege retour kun je nu direct een hoeveelheid invullen (bijv. 5 stuks in één keer). Groepen blijven stabiel open/dicht staan, waardoor je sneller doorwerkt.",
     "link": null,
     "image": null,
     "type": "improvement"
   },
   {
     "date": "2026-11-04",
-    "name": "Tags bij orderaanmaak worden nu toegepast",
-    "text": "Geselecteerde tags op het orderformulier worden direct aan de order gekoppeld en tellen mee voor de verzendmethode.",
+    "name": "Returnless zonder order",
+    "text": "Komt een Returnless‑retour binnen van een order die niet in Lyra staat? We maken nu een lege retour aan (mits de producten bekend zijn), zodat je magazijn tóch kan verwerken en terugkoppelen.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Verwachte voorraad bij producten",
+    "text": "Voeg de kolom ‘Verwachte voorraad’ toe aan de productlijst en gebruik dezelfde waarde ook via de API. Je ziet in één oogopslag wat nog binnenkomt en plant inkoop en verkoop beter.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Overzichten en filters",
+    "text": "Nieuwe kolom ‘Plaats’ in Orders en Picklijsten, filters op verzenddatum (na/voor), en een notitie‑icoon in het retourenoverzicht. Zo vind je sneller wat je zoekt en zie je belangrijke context direct.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Magento koppeling stabieler",
+    "text": "Je kunt Magento‑verzoeken nu tekenen met OAuth 1.0a. Daarnaast is de signering van zoekparameters hersteld, waardoor ‘invalid signature’ fouten verdwijnen.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Bol levervensters & deadlines",
+    "text": "Bol‑orders worden gesplitst per bezorgvenster (bijv. avond/latere datum), zodat je nooit te vroeg levert. Ook beoordelen we ‘op tijd’ op de echte deadline en kun je gemiste labels eenvoudiger verklaren.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Carrier fouten duidelijker",
+    "text": "Foutmeldingen van vervoerders worden slimmer geclassificeerd en de knop ‘Vraag hulp’ werkt betrouwbaarder. Dit scheelt uitzoekwerk en versnelt het oplossen op de vloer.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Shopify sync opties",
+    "text": "Betere webhook‑test, extra voorkeuren voor voorraadpush (ook bij ‘niet in aanmerking’ situaties) en controle over producten met dezelfde SKU. Minder verrassingen en meer regie op je voorraadsync.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Mobiele app retouren & historie",
+    "text": "In de app kun je nu verwerkte retouren bekijken (met foto’s) en de volledige voorraadhistorie per product zien. Ook zijn Entry‑orders doorzoekbaar. Handig voor snelle checks op de vloer.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Vervoerders fixes",
+    "text": "DPD krijgt nu een juist gesplitst huisnummer, Landmark heeft extra methodes (Royal Mail, PostNord) en MyParcel verdeelt douanewaarde correct over colli. Kaufland‑zendingen via Intrapost melden weer netjes af.",
     "link": null,
     "image": null,
     "type": "fix"
   },
   {
     "date": "2026-11-04",
-    "name": "Magento‑koppeling: ondertekening hersteld",
-    "text": "Paginering in Magento (OAuth 1.0a) werkt weer betrouwbaar doordat queryparameters nu correct worden meegetekend.",
-    "link": null,
-    "image": null,
-    "type": "fix"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Shopify: betrouwbaardere webhooks en flexibeler voorraadpush",
-    "text": "De webhook‑test controleert nu of je abonnement nog actief en juist geconfigureerd is. Optioneel kun je voorraad ook pushen bij ‘niet‑in aanmerking’ veranderingen en, indien gewenst, alle producten met dezelfde SKU synchroniseren.",
+    "name": "Zoeken op nummers strakker",
+    "text": "Numerieke zoektermen matchen niet langer ‘fuzzy’. Je krijgt nu preciezere resultaten bij bijvoorbeeld postcodes en huisnummers.",
     "link": null,
     "image": null,
     "type": "improvement"
   },
   {
     "date": "2026-11-04",
-    "name": "Nauwkeuriger zoeken op nummers",
-    "text": "Zoeken op volledig numerieke termen (zoals postcodes of huisnummers) geeft minder ruis doordat typetolerantie daar nu uit staat.",
-    "link": null,
-    "image": null,
-    "type": "improvement"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Verbeteringen bij verzendadressen en douane",
-    "text": "DPD ontvangt nu straat en huisnummer correct gescheiden. MyParcel verdeelt de douanewaarde eerlijk over meerdere pakketten. Voor Kaufland met Intrapost wordt track‑&‑trace weer netjes teruggekoppeld.",
-    "link": null,
-    "image": null,
-    "type": "fix"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Webshop‑weergave: duidelijker voor merken",
-    "text": "Voor webshop‑tenants noemen we klanten ‘merken’ en verbergen we modules die je niet gebruikt (tickets/facturatie). Zo blijft de interface compact en herkenbaar.",
-    "link": null,
-    "image": null,
-    "type": "improvement"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Datumvelden herkennen nu meerdere talen",
-    "text": "Ingevoerde datums in ordervelden (bijv. “8 oktober 2025”) worden in meerdere talen herkend, wat fouten bij import en automatisering voorkomt.",
-    "link": null,
-    "image": null,
-    "type": "improvement"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Orders‑API: filter op snooze‑reden",
-    "text": "Integreerders kunnen orders nu ook filteren op de exacte snooze‑reden, naast de statusfilters.",
-    "link": null,
-    "image": null,
-    "type": "improvement"
-  },
-  {
-    "date": "2026-11-04",
-    "name": "Betere product‑samenstellingen",
-    "text": "Lege virtuele samenstellingen worden niet meer opgeslagen. Wijzigingen aan samenstellingen worden overzichtelijk gelogd in de producttijdlijn.",
+    "name": "Ordertags bij aanmaken",
+    "text": "Tags die je kiest bij het aanmaken van een order worden nu direct gekoppeld en meegenomen in automatische regels, zoals de voorkeursverzendmethode.",
     "link": null,
     "image": null,
     "type": "fix"
