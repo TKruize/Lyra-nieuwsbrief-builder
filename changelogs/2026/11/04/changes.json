@@ -1,0 +1,146 @@
+[
+  {
+    "date": "2026-11-04",
+    "name": "Nieuwe ontvangsten: ASN en ontvangstorders",
+    "text": "Plan en registreer inkomende goederen met vooraankondigingen (ASN) en ontvangstorders. Scan binnen, routeer desgewenst via een staginglocatie, voeg foto’s en documenten toe en koppel ASN‑regels één-op-één. Klanten kunnen automatisch een melding krijgen bij aankomst en wanneer alles verwerkt is. Ook beschikbaar via import en in de (mobiele) app.",
+    "link": null,
+    "image": "https://raw.githubusercontent.com/lyrawms/news-covers/main/covers/changelog/2026/2026-10-d6f61a52.png",
+    "type": "feature"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Nieuwe vervoerders: SkyMail en Statusweb",
+    "text": "Verzend direct via SkyMail en Statusweb. SkyMail kiest automatisch de juiste drager (o.a. PostNL/Bpost) op basis van de bestemming en levert labels als PDF; Statusweb ondersteunt meerdere zendingstypen met eigen instellingen.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Nieuw dashboard en batch/pick‑inzichten",
+    "text": "Kies eenvoudig de periode (7/30/90 dagen) in de statistiekenbalk en profiteer van een strakkere, consistente weergave. Nieuwe KPI‑kaarten geven inzicht in wachtrijen, presetgebruik, bulkverzending, doorstroom en het gebruik van pickkarren en containers. Cijfers voor client‑gebruikers worden correct afgeschermd.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Landmark uitgebreid met Royal Mail en PostNord",
+    "text": "Kies nu ook Royal Mail (VK) en PostNord (Zweden) ship‑methoden binnen Landmark, zodat je beter aansluit op je bestemmingen.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Sneller retouren boeken",
+    "text": "Bij een lege retour kun je meteen een hoeveelheid invullen. De retourenlijst toont nu een notitie‑icoon en de mobiele app laat verwerkte retouren en foto’s zien. Via Returnless kan desnoods een lege retour worden aangemaakt als de originele order ontbreekt (wanneer producten herkend zijn).",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Nieuwe kolommen en filters in Orders en Picklijsten",
+    "text": "Filter overzichten op verzenddatum (na/voor) en voeg optioneel de kolom ‘Plaats’ toe. Zo vind je sneller de juiste zendingen.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Verwachte voorraad inzichtelijk",
+    "text": "Voeg de kolom ‘Verwachte voorraad’ toe aan de productlijst en lees dezelfde waarde nu ook via de products‑API. Handig om inkomende inkoop en levertijden te plannen.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Betere batchvoortgang en uitsluitingen",
+    "text": "Producten die van batches zijn uitgesloten verschijnen niet meer in de batch of status. Batches gaan automatisch door naar voltooid of verzonden zodra alle picklijsten zover zijn, en lege batches worden netjes afgesloten.",
+    "link": null,
+    "image": null,
+    "type": "fix"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Preset‑triggers: toewijzen aan gebruiker en weekdagen",
+    "text": "Laat batchpresets automatisch aan een specifieke gebruiker toewijzen en laat tijdtriggers alleen op werkdagen lopen als je dat instelt. De toewijzing wordt in de batchhistorie gelogd.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Tags bij orderaanmaak worden nu toegepast",
+    "text": "Geselecteerde tags op het orderformulier worden direct aan de order gekoppeld en tellen mee voor de verzendmethode.",
+    "link": null,
+    "image": null,
+    "type": "fix"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Magento‑koppeling: ondertekening hersteld",
+    "text": "Paginering in Magento (OAuth 1.0a) werkt weer betrouwbaar doordat queryparameters nu correct worden meegetekend.",
+    "link": null,
+    "image": null,
+    "type": "fix"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Shopify: betrouwbaardere webhooks en flexibeler voorraadpush",
+    "text": "De webhook‑test controleert nu of je abonnement nog actief en juist geconfigureerd is. Optioneel kun je voorraad ook pushen bij ‘niet‑in aanmerking’ veranderingen en, indien gewenst, alle producten met dezelfde SKU synchroniseren.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Nauwkeuriger zoeken op nummers",
+    "text": "Zoeken op volledig numerieke termen (zoals postcodes of huisnummers) geeft minder ruis doordat typetolerantie daar nu uit staat.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Verbeteringen bij verzendadressen en douane",
+    "text": "DPD ontvangt nu straat en huisnummer correct gescheiden. MyParcel verdeelt de douanewaarde eerlijk over meerdere pakketten. Voor Kaufland met Intrapost wordt track‑&‑trace weer netjes teruggekoppeld.",
+    "link": null,
+    "image": null,
+    "type": "fix"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Webshop‑weergave: duidelijker voor merken",
+    "text": "Voor webshop‑tenants noemen we klanten ‘merken’ en verbergen we modules die je niet gebruikt (tickets/facturatie). Zo blijft de interface compact en herkenbaar.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Datumvelden herkennen nu meerdere talen",
+    "text": "Ingevoerde datums in ordervelden (bijv. “8 oktober 2025”) worden in meerdere talen herkend, wat fouten bij import en automatisering voorkomt.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Orders‑API: filter op snooze‑reden",
+    "text": "Integreerders kunnen orders nu ook filteren op de exacte snooze‑reden, naast de statusfilters.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-11-04",
+    "name": "Betere product‑samenstellingen",
+    "text": "Lege virtuele samenstellingen worden niet meer opgeslagen. Wijzigingen aan samenstellingen worden overzichtelijk gelogd in de producttijdlijn.",
+    "link": null,
+    "image": null,
+    "type": "fix"
+  }
+]
