@@ -111,15 +111,15 @@ const STORAGE_KEY = 'lyra-nieuwsbrief-concept';
 /* ============ STATE ============ */
 const emptyFeature = () => ({naam:'',tekst:'',link:'',linktekst:'',img:''});
 const emptyNieuws  = () => ({kop:'',tekst:'',link:'',linktekst:'',img:''});
-const emptyKaart   = () => ({label:'',kop:'',tekst:'',link:'',linktekst:''});
+const emptyKaart   = () => ({label:'',kop:'',tekst:'',link:'',linktekst:'',img:''});
 const emptyState = () => ({
   doelgroep:'Prospects', maand:'',
-  hero:{kop:'',intro:''},
+  hero:{kop:'',intro:'',img:''},
   featuresKop:'', features:[emptyFeature()],
   nieuws:[emptyNieuws()],
-  tip:{kop:'',tekst:'',link:'',linktekst:''},
+  tip:{kop:'',tekst:'',link:'',linktekst:'',img:''},
   kaarten:[emptyKaart(), emptyKaart()],
-  afsluiting:{kop:'Dat was het voor deze maand',tekst:'',ctaTekst:'',ctaLink:''}
+  afsluiting:{kop:'Dat was het voor deze maand',tekst:'',ctaTekst:'',ctaLink:'',img:''}
 });
 let state = emptyState();
 
@@ -158,6 +158,8 @@ function generate(S){
     return attr(url);
   };
 
+  const IMGTAG = (url, alt, w, margin, extra='') => `<img src="${IMG(url)}" width="${w}" alt="${enc(String(alt||'').trim())}" style="display:block;border:0;outline:none;width:100%;max-width:${w}px;height:auto;border-radius:12px;margin:${margin};${extra}">`;
+
   const SPACER = `        <tr><td style="height:24px;line-height:24px;font-size:0;">&nbsp;</td></tr>`;
   const DIVIDER = `            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #DDE5F1;font-size:0;line-height:0;padding-bottom:24px;">&nbsp;</td></tr></table>\n\n`;
   const BAR = `            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width:48px;height:4px;background-color:#4286F6;border-radius:4px;font-size:0;line-height:0;">&nbsp;</td></tr></table>`;
@@ -172,7 +174,7 @@ function generate(S){
 `        <tr>
           <td style="background-color:#FFFFFF;border-radius:20px;padding:40px 40px 36px;" align="center">
             <p style="margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4286F6;">Nieuwsbrief &bull; ${T(S.maand)} editie</p>
-            <h1 style="margin:0 0 16px;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-0.6px;color:#0B1B33;">${T(S.hero.kop)}</h1>
+${has(S.hero.img) ? '            '+IMGTAG(S.hero.img, S.hero.kop||'Lyra WMS', 520, '8px auto 20px')+'\n' : ''}            <h1 style="margin:0 0 16px;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-0.6px;color:#0B1B33;">${T(S.hero.kop)}</h1>
             <p style="margin:0;font-size:16px;line-height:1.6;color:#5A6B85;">${T(S.hero.intro)}</p>
           </td>
         </tr>`);
@@ -222,7 +224,7 @@ ${BAR}
     let s = `        <tr>
           <td style="background-color:#0B1B33;border-radius:20px;padding:36px 40px;">
             <p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#8DB8FF;">Tip van de maand</p>
-            <h2 style="margin:0 0 12px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-0.4px;color:#FFFFFF;">${T(tp.kop)}</h2>
+${has(tp.img) ? '            '+IMGTAG(tp.img, tp.kop||'Tip van de maand', 520, '8px 0 20px')+'\n' : ''}            <h2 style="margin:0 0 12px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-0.4px;color:#FFFFFF;">${T(tp.kop)}</h2>
             <p style="margin:0;font-size:16px;line-height:1.6;color:#DAE9FF;">${T(tp.tekst)}</p>\n`;
     if (has(tp.link)) s += `            <p style="margin:12px 0 0;"><a href="${attr(tp.link)}" style="font-size:15px;font-weight:600;color:#8DB8FF;text-decoration:underline;">${T(tp.linktekst||'Lees meer')}</a></p>\n`;
     s += `          </td>
@@ -233,9 +235,10 @@ ${BAR}
   /* KAARTEN */
   const cards = S.kaarten.filter(k => has(k.kop) || has(k.tekst));
   if (cards.length){
+    const imgW = cards.length === 2 ? 240 : 552;
     const cell = (k, width) => `                <td width="${width}" valign="top" style="background-color:#FFFFFF;border-radius:20px;padding:28px 24px;">
                   <p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4286F6;">${T(k.label)}</p>
-                  <h3 style="margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;color:#0B1B33;">${T(k.kop)}</h3>
+${has(k.img) ? '                  '+IMGTAG(k.img, k.kop||k.label, imgW, '8px 0 16px')+'\n' : ''}                  <h3 style="margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;color:#0B1B33;">${T(k.kop)}</h3>
                   <p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#2A3852;">${T(k.tekst)}</p>
                   <a href="${L(k.link,'kaart "'+(k.kop||'')+'"')}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(k.linktekst||'Lees meer')}</a>
                 </td>`;
@@ -263,7 +266,7 @@ ${inner}
   if (!has(a.tekst)) w.push('Afsluitingstekst ontbreekt.');
   secs.push(`        <tr>
           <td style="background-color:#FFFFFF;border-radius:20px;padding:40px;" align="center">
-            <h2 style="margin:0 0 12px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-0.4px;color:#0B1B33;">${T(a.kop||'Dat was het voor deze maand')}</h2>
+${has(a.img) ? '            '+IMGTAG(a.img, a.kop||'Lyra WMS', 520, '0 auto 24px')+'\n' : ''}            <h2 style="margin:0 0 12px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-0.4px;color:#0B1B33;">${T(a.kop||'Dat was het voor deze maand')}</h2>
             <p style="margin:0 0 28px;font-size:16px;line-height:1.6;color:#5A6B85;">${T(a.tekst)}</p>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
               <tr>
@@ -326,7 +329,7 @@ function renderForm(){
       </select></label>
       ${inp('maand','Maand',{ph:'november'})}</div>`);
 
-  h += panel('Hero (verplicht)', inp('hero.kop','Kop') + inp('hero.intro','Intro (max. 2 zinnen)',{area:1}));
+  h += panel('Hero (verplicht)', inp('hero.kop','Kop') + inp('hero.intro','Intro (max. 2 zinnen)',{area:1}) + inp('hero.img','Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'}));
 
   let f = inp('featuresKop','Kop van de sectie');
   S.features.forEach((it,i) => {
@@ -336,7 +339,7 @@ function renderForm(){
       <div class="row">${inp(`features.${i}.link`,'Link',{ph:'https://'})}${inp(`features.${i}.linktekst`,'Linktekst',{ph:'Bekijk hoe het werkt'})}</div>
       ${inp(`features.${i}.img`,'Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'})}</div>`;
   });
-  f += `<p class="hint">Afbeeldingen: 1040 px breed, opgeslagen in HubSpot Bestanden.</p><button type="button" class="btn-add" data-action="add" data-list="features">+ Feature toevoegen</button>`;
+  f += `<p class="hint">Afbeeldingen: 1040 px breed, opgeslagen in HubSpot Bestanden. Dat geldt voor alle afbeeldingsvelden in de builder.</p><button type="button" class="btn-add" data-action="add" data-list="features">+ Feature toevoegen</button>`;
   h += panel('Nieuwe functies (optioneel)', f);
 
   let n = '';
@@ -352,20 +355,22 @@ function renderForm(){
 
   h += panel('Tip van de maand (optioneel)',
     inp('tip.kop','Kop') + inp('tip.tekst','Tekst',{area:1}) +
-    `<div class="row">${inp('tip.link','Link (optioneel)',{ph:'https://'})}${inp('tip.linktekst','Linktekst',{ph:'Lees meer'})}</div>`);
+    `<div class="row">${inp('tip.link','Link (optioneel)',{ph:'https://'})}${inp('tip.linktekst','Linktekst',{ph:'Lees meer'})}</div>` +
+    inp('tip.img','Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'}));
 
   let k = `<p class="hint">Twee kaarten komen naast elkaar. Vul je er maar één in, dan wordt die over de volle breedte getoond.</p>`;
   S.kaarten.forEach((it,i) => {
     k += `<div class="item"><div class="item-head">Kaart ${i+1}</div>
       <div class="row">${inp(`kaarten.${i}.label`,'Label',{ph:i?'Integraties':'Nieuwe content'})}${inp(`kaarten.${i}.kop`,'Kop')}</div>
       ${inp(`kaarten.${i}.tekst`,'Tekst (1 zin)',{area:1,rows:2})}
-      <div class="row">${inp(`kaarten.${i}.link`,'Link',{ph:'https://'})}${inp(`kaarten.${i}.linktekst`,'Linktekst',{ph:i?'Alle integraties':'Lezen'})}</div></div>`;
+      <div class="row">${inp(`kaarten.${i}.link`,'Link',{ph:'https://'})}${inp(`kaarten.${i}.linktekst`,'Linktekst',{ph:i?'Alle integraties':'Lezen'})}</div>
+      ${inp(`kaarten.${i}.img`,'Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'})}</div>`;
   });
   h += panel('Kaarten (optioneel)', k);
 
   const isP = S.doelgroep === 'Prospects';
   h += panel('Afsluiting (verplicht)',
-    inp('afsluiting.kop','Kop') + inp('afsluiting.tekst','Tekst',{area:1}) +
+    inp('afsluiting.kop','Kop') + inp('afsluiting.tekst','Tekst',{area:1}) + inp('afsluiting.img','Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'}) +
     `<div class="row">${inp('afsluiting.ctaTekst','Knoptekst',{ph:isP?'Plan een gesprek':'Verplicht voor klanten'})}${inp('afsluiting.ctaLink','Knoplink',{ph:isP?CALENDLY:'Verplicht voor klanten'})}</div>
      <p class="hint">${isP ? 'Leeg laten = "Plan een gesprek" met de Calendly-link.' : 'Bij klanten vul je knoptekst en link zelf in.'}</p>`);
 
