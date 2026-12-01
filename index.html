@@ -52,6 +52,15 @@
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   input[type=file]{display:none}
+  .cl-list{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+  .cl-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.45}
+  .cl-item:last-child{border-bottom:0}
+  .cl-item input{width:auto;margin-top:3px}
+  .cl-item small{color:var(--muted)}
+  .cl-item em{font-style:normal;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:#E6EEFB;color:var(--blue)}
+  .cl-item em.cl-feature{background:var(--okbg);color:var(--ok)}
+  .cl-item em.cl-fix{background:var(--warnbg);color:var(--warn)}
+  .cl-item em.cl-img{background:#F1F5F9;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -107,6 +116,9 @@ const LOGO_URL = 'https://25956651.fs1.hubspotusercontent-eu1.net/hubfs/25956651
 const CALENDLY = 'https://calendly.com/thies-lyrawms/30min';
 const AFZENDER = 'Thies';
 const STORAGE_KEY = 'lyra-nieuwsbrief-concept';
+const REPO = 'TKruize/Lyra-nieuwsbrief-builder';   // waar de changelogs staan
+const BRANCH = 'main';
+const MAX_FEATURES = 4;                              // zoveel updates worden standaard aangevinkt
 
 /* ============ STATE ============ */
 const emptyFeature = () => ({naam:'',tekst:'',link:'',linktekst:'',img:''});
@@ -122,6 +134,7 @@ const emptyState = () => ({
   afsluiting:{kop:'Dat was het voor deze maand',tekst:'',ctaTekst:'',ctaLink:'',img:''}
 });
 let state = emptyState();
+let changelog = {status:'idle', datum:'', items:[], gekozen:new Set(), fout:''};
 
 /* ============ HULPFUNCTIES ============ */
 const NAMED = {'é':'eacute','ë':'euml','è':'egrave','ê':'ecirc','á':'aacute','à':'agrave','ä':'auml','â':'acirc',
@@ -329,6 +342,8 @@ function renderForm(){
       </select></label>
       ${inp('maand','Maand',{ph:'november'})}</div>`);
 
+  h += panel('Changelog', renderChangelog());
+
   h += panel('Hero (verplicht)', inp('hero.kop','Kop') + inp('hero.intro','Intro (max. 2 zinnen)',{area:1}) + inp('hero.img','Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'}));
 
   let f = inp('featuresKop','Kop van de sectie');
@@ -377,6 +392,79 @@ function renderForm(){
   document.getElementById('form').innerHTML = h;
 }
 
+/* ============ CHANGELOG ============ */
+const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const TYPE_LABEL = {feature:'Nieuw', improvement:'Verbeterd', fix:'Opgelost'};
+const datumNL = d => { const [y,m,dd] = d.split('-').map(Number); return `${dd} ${MAANDEN[m-1]} ${y}`; };
+
+// Teksten nieuwsbrief-klaar maken: geen en/em dashes, geen tildes
+function schoon(s){
+  return String(s||'')
+    .replace(/(\d)\s*[–—]\s*(\d)/g, '$1 tot $2')
+    .replace(/\s*[–—]\s*/g, ', ')
+    .replace(/~\s*/g, 'circa ')
+    .replace(/‑/g, '-')
+    .trim();
+}
+
+// Belangrijkste eerst: updates met afbeelding, dan nieuwe functies, dan verbeteringen. Fixes niet standaard.
+function voorselectie(items){
+  const score = it => (it.image ? 0 : 1) * 10 + ({feature:0, improvement:1, fix:2}[it.type] ?? 1);
+  return items.map((it,i) => ({it,i}))
+    .filter(x => x.it.type !== 'fix')
+    .sort((a,b) => score(a.it) - score(b.it) || a.i - b.i)
+    .slice(0, MAX_FEATURES).map(x => x.i);
+}
+
+async function laadChangelog(){
+  changelog.status = 'laden'; changelog.fout = ''; renderForm();
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
+    if (!r.ok) throw new Error('GitHub gaf status ' + r.status);
+    const paden = (await r.json()).tree.map(t => t.path)
+      .filter(p => /^changelogs\/\d{4}\/\d{2}\/\d{2}\/changes\.json$/.test(p)).sort();
+    if (!paden.length) throw new Error('Geen changelogs gevonden');
+    const pad = paden[paden.length - 1];
+    const r2 = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${pad}`, {cache:'no-store'});
+    if (!r2.ok) throw new Error('Changelog niet te openen');
+    const items = await r2.json();
+    changelog = {status:'ok', datum: pad.split('/').slice(1,4).join('-'), items, gekozen: new Set(voorselectie(items)), fout:''};
+  } catch(e){
+    changelog.status = 'fout'; changelog.fout = e.message;
+  }
+  renderForm();
+  // Automatisch klaarzetten als er nog geen features zijn ingevuld voor deze changelog
+  const leeg = !state.features.some(f => has(f.naam) || has(f.tekst));
+  if (changelog.status === 'ok' && leeg && state.changelogDatum !== changelog.datum){
+    zetInFeatures(true);
+  }
+}
+
+function zetInFeatures(auto){
+  const gekozen = [...changelog.gekozen].sort((a,b)=>a-b).map(i => changelog.items[i]);
+  if (!gekozen.length){ toast('Vink eerst een of meer updates aan'); return; }
+  const gevuld = state.features.some(f => has(f.naam) || has(f.tekst));
+  if (!auto && gevuld && !confirm('De huidige features vervangen door de aangevinkte updates?')) return;
+  state.features = gekozen.map(it => ({naam: schoon(it.name), tekst: schoon(it.text), link: it.link || '', linktekst: '', img: it.image || ''}));
+  if (!has(state.featuresKop)) state.featuresKop = 'Nieuw in Lyra deze maand';
+  if (!has(state.maand)) state.maand = MAANDEN[+changelog.datum.split('-')[1] - 1];
+  state.changelogDatum = changelog.datum;
+  renderForm(); update();
+  toast(`${gekozen.length} updates uit de changelog van ${datumNL(changelog.datum)} klaargezet`);
+}
+
+function renderChangelog(){
+  const c = changelog;
+  if (c.status === 'laden' || c.status === 'idle') return '<p class="hint" style="margin:0">Nieuwste changelog ophalen...</p>';
+  if (c.status === 'fout') return `<p class="hint">Changelog ophalen lukte niet (${escH(c.fout)}).</p><button type="button" class="btn-add" data-action="cl-reload">Opnieuw proberen</button>`;
+  const lijst = c.items.map((it,i) => `<label class="cl-item"><input type="checkbox" data-cl="${i}"${c.gekozen.has(i)?' checked':''}>
+      <span><strong>${escH(it.name)}</strong> <em class="cl-${escA(it.type)}">${TYPE_LABEL[it.type]||escH(it.type)}</em>${it.image?' <em class="cl-img">afbeelding</em>':''}<br><small>${escH(it.text)}</small></span></label>`).join('');
+  return `<p class="hint">Laatste changelog: <strong>${datumNL(c.datum)}</strong>, ${c.items.length} updates. De belangrijkste staan aangevinkt.</p>
+    <div class="cl-list">${lijst}</div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" data-action="cl-apply">Aangevinkte in Nieuwe functies zetten (${c.gekozen.size})</button><button type="button" class="btn-add" data-action="cl-reload">Opnieuw ophalen</button></div>
+    <p class="hint" style="margin:10px 0 0">Vul daarna per feature nog een link in en zet afbeeldingen over naar HubSpot Bestanden.</p>`;
+}
+
 /* ============ UPDATE ============ */
 let saveTimer;
 function update(){
@@ -399,6 +487,12 @@ function toast(msg){
 
 /* ============ EVENTS ============ */
 const form = document.getElementById('form');
+form.addEventListener('change', e => {
+  const i = e.target.dataset && e.target.dataset.cl;
+  if (i === undefined) return;
+  e.target.checked ? changelog.gekozen.add(+i) : changelog.gekozen.delete(+i);
+  renderForm();
+});
 form.addEventListener('input', e => {
   const p = e.target.dataset && e.target.dataset.path;
   if (!p) return;
@@ -409,6 +503,8 @@ form.addEventListener('input', e => {
 form.addEventListener('click', e => {
   const b = e.target.closest('[data-action]');
   if (!b) return;
+  if (b.dataset.action === 'cl-apply') return zetInFeatures(false);
+  if (b.dataset.action === 'cl-reload') return laadChangelog();
   const list = b.dataset.list;
   if (b.dataset.action === 'add') state[list].push(list === 'features' ? emptyFeature() : emptyNieuws());
   if (b.dataset.action === 'del') state[list].splice(+b.dataset.i, 1);
@@ -453,6 +549,7 @@ document.getElementById('btnReset').addEventListener('click', () => {
 /* ============ START ============ */
 try { const saved = localStorage.getItem(STORAGE_KEY); if (saved) state = Object.assign(emptyState(), JSON.parse(saved)); } catch(e){}
 renderForm(); update();
+laadChangelog();
 </script>
 </body>
 </html>
