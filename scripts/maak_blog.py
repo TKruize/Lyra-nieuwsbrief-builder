@@ -58,11 +58,20 @@ def uitgelicht(items, n=3):
     return [it for _, _, it in sorted(kandidaten, key=lambda x: (x[0], x[1]))[:n]]
 
 
-def blok(tag, inhoud, niveau=None):
-    if tag == "h":
-        attrs = ' {"level":%d}' % niveau if niveau != 2 else ""
-        return f'<!-- wp:heading{attrs} -->\n<h{niveau} class="wp-block-heading">{inhoud}</h{niveau}>\n<!-- /wp:heading -->'
-    return f"<!-- wp:paragraph -->\n<p>{inhoud}</p>\n<!-- /wp:paragraph -->"
+# Zelfde inline opmaak als de eerdere changelog-blogs op lyrawms.nl
+FONT = "font-family:'Poppins',Helvetica,Arial,Lucida,sans-serif;"
+STIJL = {
+    "wrap":  FONT + "color:#090909;line-height:1.6em;font-size:18px;",
+    "intro": "font-size:18px;color:#444;font-style:italic;line-height:1.6em;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid #d6e6ff;" + FONT,
+    "h3":    FONT + "font-weight:700;color:#081539;font-size:24px;line-height:1.3em;margin:2rem 0 0.75rem;",
+    "h4":    FONT + "font-weight:700;color:#081539;font-size:20px;line-height:1.3em;margin:1.5rem 0 0.5rem;",
+    "p":     "font-size:18px;color:#090909;line-height:1.6em;margin-bottom:1.25rem;" + FONT + "font-weight:400;",
+    "cta":   "display:inline-block;background:#4286F6;color:#ffffff;padding:15px 30px;border-radius:5px;font-size:15px;font-weight:700;text-decoration:none;" + FONT,
+}
+
+
+def blok(tag, inhoud, stijl=None):
+    return f'<{tag} style="{STIJL[stijl or tag]}">{inhoud}</{tag}>'
 
 
 def maak(pad: Path, opnieuw=False):
@@ -81,22 +90,24 @@ def maak(pad: Path, opnieuw=False):
     slug = slugify(titel)
     e = lambda s: html.escape(schoon(s), quote=False)
 
-    delen = [blok("p", f"Deze maand draait om {e(opsomming([klein(it['name']) for it in top[:2]]))}. "
-                       f"Hieronder lees je alle nieuwe functies, verbeteringen en opgeloste problemen van {maand} op een rij.")]
+    intro = (f"Deze maand draait om {e(opsomming([klein(it['name']) for it in top[:2]]))}. "
+             f"Daarnaast vind je hieronder alle andere nieuwe functies, verbeteringen en opgeloste problemen van {maand} op een rij.")
+    delen = [f'<div style="{STIJL["wrap"]}">', blok("p", intro, "intro")]
     for type_, kop in SECTIES:
         groep = [it for it in items if it.get("type") == type_]
         if not groep:
             continue
-        delen.append(blok("h", kop, 2))
+        delen.append(blok("h3", kop))
         for it in groep:
-            delen.append(blok("h", e(it["name"]), 3))
+            delen.append(blok("h4", e(it["name"])))
             tekst = e(it["text"])
             if it.get("link"):
                 tekst += f' <a href="{html.escape(it["link"])}">Lees meer</a>'
             delen.append(blok("p", tekst))
     delen.append(blok("p", "Benieuwd hoe deze updates in jouw magazijn uitpakken? Plan een call en we lopen het samen door."))
-    delen.append(blok("p", f'<a href="{CALENDLY}">Plan een call &rarr;</a>'))
-    (map_ / "blog.html").write_text("\n\n".join(delen) + "\n", encoding="utf-8")
+    delen.append(f'<a href="{CALENDLY}" target="_blank" rel="noopener" style="{STIJL["cta"]}">Plan een call &rarr;</a>')
+    delen.append("</div>")
+    (map_ / "blog.html").write_text("\n".join(delen) + "\n", encoding="utf-8")
 
     cover_url = next((it["image"] for it in items if it.get("image")), None)
     cover_bestand = None
@@ -116,7 +127,11 @@ def maak(pad: Path, opnieuw=False):
         "maand": maand,
         "jaar": jaar,
         "uitgelicht": [schoon(it["name"]) for it in top],
-        "samenvatting": f"Alle nieuwe functies, verbeteringen en opgeloste problemen in Lyra WMS van {maand} {jaar}.",
+        "samenvatting": html.unescape(re.sub("<[^>]+>", "", intro)),
+        "seo_titel": f"{maand.capitalize()} {jaar}: {opsomming([klein(it['name']) for it in top[:2]])} - Lyra WMS",
+        "seo_beschrijving": f"{maand.capitalize()} {jaar} in Lyra WMS: {opsomming([klein(it['name']) for it in top] + ['meer verbeteringen'])}.",
+        "seo_focuswoord": f"Lyra WMS {maand} {jaar}",
+        "cover_alt": f"Changelog {maand} {jaar}",
         "cover_url": cover_url,
         "cover_bestand": cover_bestand,
     }
