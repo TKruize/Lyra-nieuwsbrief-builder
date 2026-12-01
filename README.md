@@ -22,6 +22,20 @@ Wat je invult blijft bewaard in je browser. Met **Concept opslaan** download je 
 - Bijzondere tekens (é, ë, &, emoji) worden automatisch omgezet naar HTML-entiteiten.
 - Ontbrekende links worden `#` en verschijnen in de check.
 
+## Changelog en blog
+
+Begin van de maand zet de developer de updates in `changelogs/<jaar>/<maand>/<dag>/changes.json`. Daarna gebeurt dit vanzelf:
+
+- **Blog:** een GitHub Action zet in dezelfde map drie bestanden klaar:
+  - `blog.html`: de inhoud van het blogbericht. Plak die in WordPress via de code-editor (Ctrl+Shift+Alt+M).
+  - `blog.json`: de titel, de slug en de samenvatting.
+  - `changelog-<maand>-<jaar>.png`: de cover. Upload hem als uitgelichte afbeelding.
+- **Builder:** de builder haalt de nieuwste changelog op, zet de belangrijkste updates in **Nieuwe functies** en vult het blok **Alle nieuwe functies en verbeteringen** met de cover en de link naar de blog.
+
+Gebruik in WordPress precies de slug uit `blog.json`. Alleen dan klopt de link in de nieuwsbrief.
+
+Je kunt de blog ook zelf maken: `python3 scripts/maak_blog.py changelogs/2026/12/01/changes.json`.
+
 ## Online zetten via GitHub Pages
 
 1. Maak op GitHub een nieuwe repository aan, bijvoorbeeld `lyra-nieuwsbrief-builder`.

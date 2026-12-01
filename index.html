@@ -128,6 +128,7 @@ const emptyState = () => ({
   doelgroep:'Prospects', maand:'',
   hero:{kop:'',intro:'',img:''},
   featuresKop:'', features:[emptyFeature()],
+  alleUpdates:{kop:'',tekst:'',link:'',linktekst:'',img:''},
   nieuws:[emptyNieuws()],
   tip:{kop:'',tekst:'',link:'',linktekst:'',img:''},
   kaarten:[emptyKaart(), emptyKaart()],
@@ -194,6 +195,8 @@ ${has(S.hero.img) ? '            '+IMGTAG(S.hero.img, S.hero.kop||'Lyra WMS', 52
 
   /* NIEUWE FUNCTIES */
   const feats = S.features.filter(f => has(f.naam) || has(f.tekst));
+  const au = S.alleUpdates || {};
+  if (has(au.kop) || has(au.tekst)) feats.push({naam:au.kop, tekst:au.tekst, link:au.link, linktekst:au.linktekst||'Bekijk alle updates', img:au.img});
   if (feats.length){
     if(!has(S.featuresKop)) w.push('Kop van de sectie Nieuwe functies ontbreekt.');
     const items = feats.map((f,i) => {
@@ -354,7 +357,13 @@ function renderForm(){
       <div class="row">${inp(`features.${i}.link`,'Link',{ph:'https://'})}${inp(`features.${i}.linktekst`,'Linktekst',{ph:'Bekijk hoe het werkt'})}</div>
       ${inp(`features.${i}.img`,'Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'})}</div>`;
   });
-  f += `<p class="hint">Afbeeldingen: 1040 px breed, opgeslagen in HubSpot Bestanden. Dat geldt voor alle afbeeldingsvelden in de builder.</p><button type="button" class="btn-add" data-action="add" data-list="features">+ Feature toevoegen</button>`;
+  f += `<button type="button" class="btn-add" data-action="add" data-list="features" style="margin-bottom:12px">+ Feature toevoegen</button>`;
+  f += `<div class="item"><div class="item-head">Afsluitend blok: alle updates</div>
+      ${inp('alleUpdates.kop','Kop',{ph:'Alle nieuwe functies en verbeteringen'})}
+      ${inp('alleUpdates.tekst','Tekst',{area:1})}
+      <div class="row">${inp('alleUpdates.link','Link naar de blog',{ph:'https://lyrawms.nl/blog/...'})}${inp('alleUpdates.linktekst','Linktekst',{ph:'Bekijk alle updates'})}</div>
+      ${inp('alleUpdates.img','Afbeelding-URL (cover van de changelog)',{ph:'https://...hubfs/...'})}</div>`;
+  f += `<p class="hint">Afbeeldingen: 1040 px breed, opgeslagen in HubSpot Bestanden. Dat geldt voor alle afbeeldingsvelden in de builder.</p>`;
   h += panel('Nieuwe functies (optioneel)', f);
 
   let n = '';
@@ -428,7 +437,13 @@ async function laadChangelog(){
     const r2 = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${pad}`, {cache:'no-store'});
     if (!r2.ok) throw new Error('Changelog niet te openen');
     const items = await r2.json();
-    changelog = {status:'ok', datum: pad.split('/').slice(1,4).join('-'), items, gekozen: new Set(voorselectie(items)), fout:''};
+    // blog.json wordt door de GitHub Action naast de changelog gezet (titel, URL, cover)
+    let blog = null;
+    try {
+      const r3 = await fetch(`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${pad.replace('changes.json','blog.json')}`, {cache:'no-store'});
+      if (r3.ok) blog = await r3.json();
+    } catch(e){}
+    changelog = {status:'ok', datum: pad.split('/').slice(1,4).join('-'), items, blog, gekozen: new Set(voorselectie(items)), fout:''};
   } catch(e){
     changelog.status = 'fout'; changelog.fout = e.message;
   }
@@ -437,15 +452,39 @@ async function laadChangelog(){
   const leeg = !state.features.some(f => has(f.naam) || has(f.tekst));
   if (changelog.status === 'ok' && leeg && state.changelogDatum !== changelog.datum){
     zetInFeatures(true);
+  } else if (changelog.status === 'ok' && !has(state.alleUpdates.kop) && !has(state.alleUpdates.tekst)){
+    vulAlleUpdates(); renderForm(); update();
   }
 }
+
+// De changelog-afbeelding is de cover van de blog: die hoort bij het blok "alle updates"
+function coverUrl(){ return (changelog.blog && changelog.blog.cover_url) || (changelog.items.find(it => it.image) || {}).image || ''; }
+function changelogMaand(){
+  const m = +changelog.datum.split('-')[1];          // changelog van begin deze maand gaat over vorige maand
+  return (changelog.blog && changelog.blog.maand) || MAANDEN[(m + 10) % 12];
+}
+function vulAlleUpdates(){
+  const top = voorselectie(changelog.items).slice(0,2).map(i => klein(schoon(changelog.items[i].name)));
+  const maand = changelogMaand();
+  state.alleUpdates = {
+    kop: 'Alle nieuwe functies en verbeteringen',
+    tekst: `In ${maand} hebben we flink doorgebouwd aan Lyra. Naast ${top.join(' en ')} hebben we nog tal van andere updates doorgevoerd.`,
+    link: (changelog.blog && changelog.blog.url) || '',
+    linktekst: 'Bekijk alle updates',
+    img: coverUrl()
+  };
+  // Cover niet ook nog bij een losse feature tonen
+  state.features.forEach(f => { if (f.img && f.img === coverUrl()) f.img = ''; });
+}
+const klein = s => { const w = s.split(' ')[0]; return (w.length > 1 && w[0] === w[0].toUpperCase() && w.slice(1) === w.slice(1).toLowerCase()) ? s[0].toLowerCase() + s.slice(1) : s; };
 
 function zetInFeatures(auto){
   const gekozen = [...changelog.gekozen].sort((a,b)=>a-b).map(i => changelog.items[i]);
   if (!gekozen.length){ toast('Vink eerst een of meer updates aan'); return; }
   const gevuld = state.features.some(f => has(f.naam) || has(f.tekst));
   if (!auto && gevuld && !confirm('De huidige features vervangen door de aangevinkte updates?')) return;
-  state.features = gekozen.map(it => ({naam: schoon(it.name), tekst: schoon(it.text), link: it.link || '', linktekst: '', img: it.image || ''}));
+  state.features = gekozen.map(it => ({naam: schoon(it.name), tekst: schoon(it.text), link: it.link || '', linktekst: '', img: ''}));
+  vulAlleUpdates();
   if (!has(state.featuresKop)) state.featuresKop = 'Nieuw in Lyra deze maand';
   if (!has(state.maand)) state.maand = MAANDEN[+changelog.datum.split('-')[1] - 1];
   state.changelogDatum = changelog.datum;
@@ -458,7 +497,7 @@ function renderChangelog(){
   if (c.status === 'laden' || c.status === 'idle') return '<p class="hint" style="margin:0">Nieuwste changelog ophalen...</p>';
   if (c.status === 'fout') return `<p class="hint">Changelog ophalen lukte niet (${escH(c.fout)}).</p><button type="button" class="btn-add" data-action="cl-reload">Opnieuw proberen</button>`;
   const lijst = c.items.map((it,i) => `<label class="cl-item"><input type="checkbox" data-cl="${i}"${c.gekozen.has(i)?' checked':''}>
-      <span><strong>${escH(it.name)}</strong> <em class="cl-${escA(it.type)}">${TYPE_LABEL[it.type]||escH(it.type)}</em>${it.image?' <em class="cl-img">afbeelding</em>':''}<br><small>${escH(it.text)}</small></span></label>`).join('');
+      <span><strong>${escH(it.name)}</strong> <em class="cl-${escA(it.type)}">${TYPE_LABEL[it.type]||escH(it.type)}</em>${it.image?' <em class="cl-img">blogcover</em>':''}<br><small>${escH(it.text)}</small></span></label>`).join('');
   return `<p class="hint">Laatste changelog: <strong>${datumNL(c.datum)}</strong>, ${c.items.length} updates. De belangrijkste staan aangevinkt.</p>
     <div class="cl-list">${lijst}</div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" data-action="cl-apply">Aangevinkte in Nieuwe functies zetten (${c.gekozen.size})</button><button type="button" class="btn-add" data-action="cl-reload">Opnieuw ophalen</button></div>
