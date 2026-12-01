@@ -1,0 +1,114 @@
+[
+  {
+    "date": "2026-12-01",
+    "name": "Snellere picklists",
+    "text": "Picklists openen nu in ~1,5–1,8s in plaats van ~6s en laden nog maar één keer per open. Ook zijn Frans en Duits weer beschikbaar als taal en werken Vorige/Volgende direct zonder extra laadmoment.",
+    "link": null,
+    "image": "https://raw.githubusercontent.com/lyrawms/news-covers/main/covers/changelog/2026/2026-11-5dab9988.png",
+    "type": "improvement"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Retourflows",
+    "text": "Stel per retourflow in hoe je retouren verwerkt: wat er standaard als ontvangen telt, of de staat automatisch mag wijzigen en hoe de terugleglocatie wordt voorgesteld. De gekozen flow is zichtbaar op de retour en beheersbaar in Instellingen.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "WeGrow vervoerder",
+    "text": "Nieuw: verzendlabels boeken via WeGrow (Custom API). Activeer WeGrow in de vervoerdersinstellingen en verzend zoals je gewend bent.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Zineps retourlabels",
+    "text": "Maak nu losse retourlabels aan via Zineps óf print automatisch een retourlabel mee met het verzendlabel (instelbaar per verzendmethode).",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Returnless zendingen en scannen",
+    "text": "Retouren uit Returnless worden met logo, methode en (eventueel) ‘port betaald’ getoond en zijn vindbaar op track & trace. Ook de mobiele app kan nu op track & trace zoeken en bulk-acties uitvoeren op gegroepeerde items.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Adresvalidatie NL",
+    "text": "Adrescontrole is weer betrouwbaar: API-fouten markeren adressen niet langer onterecht als ongeldig. We kunnen geblokkeerde controles opnieuw inplannen; ook is de huisnummer-splitsing in NL-adressen verbeterd.",
+    "link": null,
+    "image": null,
+    "type": "fix"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "MyParcel afhaalpunten",
+    "text": "Kies nu eenvoudig een MyParcel-afhaalpunt bij het adres.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Label opnieuw printen",
+    "text": "Zie per zending wanneer een label voor het laatst is geprint en bevestig eenvoudig het opnieuw printen, zodat dubbelprinten wordt voorkomen.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Facturenfilters",
+    "text": "Filter het facturenoverzicht op status, betaalstatus, klant en periode en selecteer meerdere facturen in één keer voor bulkacties.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Emoji‑reacties op notities",
+    "text": "Reageer met emoji op notities en zie mentions als duidelijke ‘pill’ met avatar. Reageren werkt waar je ook notities mag plaatsen (order, picklist, etc.).",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Shopify afhaalpunt fix",
+    "text": "Servicepunten uit Shopify’s Dynamic Checkout (Sendcloud) worden nu correct ingelezen, zodat afhaalpuntbestellingen goed binnenkomen.",
+    "link": null,
+    "image": null,
+    "type": "fix"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "EAN bij orderimport",
+    "text": "Bestelregels kunnen nu ook op EAN in plaats van alleen op SKU worden geïmporteerd, wat het importeren vanuit diverse bronnen makkelijker maakt.",
+    "link": null,
+    "image": null,
+    "type": "feature"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Track & trace tijdlijn",
+    "text": "De zendingstijdlijn is duidelijker met iconen per fase en minder ruis; administratieve meldingen kun je compact wegklappen.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  },
+  {
+    "date": "2026-12-01",
+    "name": "Productpagina synchronisatie‑status",
+    "text": "Zie per verkoopkanaal de laatste voorraadpropagatie (geslaagd, wachtend of mislukt) met tijdstip op de productpagina.",
+    "link": null,
+    "image": null,
+    "type": "improvement"
+  }
+]
