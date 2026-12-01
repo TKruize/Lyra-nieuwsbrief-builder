@@ -166,7 +166,12 @@ function generate(S){
   const w = [];
   let imgWarned = false;
   const T = s => enc(String(s||'').trim()).replace(/\r?\n+/g,'<br>');
-  const L = (url, waar) => { if(!has(url)){ w.push(`Geen link bij ${waar}: <code>#</code> gebruikt.`); return '#'; } return attr(url); };
+  // Link alleen tonen als zowel link als linktekst is ingevuld
+  const HL = (o, waar) => {
+    if (has(o.link) && has(o.linktekst)) return true;
+    if (has(o.link) || has(o.linktekst)) w.push(`Bij ${waar} is alleen ${has(o.link)?'een link':'een linktekst'} ingevuld: er wordt geen link getoond.`);
+    return false;
+  };
   const IMG = url => {
     if(!/hubspotusercontent|hubfs/.test(url) && !imgWarned){ imgWarned=true; w.push('Een afbeelding komt niet uit HubSpot Bestanden. Upload hem daar en gebruik die URL.'); }
     return attr(url);
@@ -196,15 +201,17 @@ ${has(S.hero.img) ? '            '+IMGTAG(S.hero.img, S.hero.kop||'Lyra WMS', 52
   /* NIEUWE FUNCTIES */
   const feats = S.features.filter(f => has(f.naam) || has(f.tekst));
   const au = S.alleUpdates || {};
-  if (has(au.kop) || has(au.tekst)) feats.push({naam:au.kop, tekst:au.tekst, link:au.link, linktekst:au.linktekst||'Bekijk alle updates', img:au.img});
+  if (has(au.kop) || has(au.tekst)) feats.push({naam:au.kop, tekst:au.tekst, link:au.link, linktekst:au.linktekst, img:au.img});
   if (feats.length){
     if(!has(S.featuresKop)) w.push('Kop van de sectie Nieuwe functies ontbreekt.');
     const items = feats.map((f,i) => {
       let s = '';
       if (has(f.img)) s += `            <img src="${IMG(f.img)}" width="520" alt="${enc(f.naam.trim()||'Nieuwe functie')}" style="display:block;border:0;outline:none;width:100%;max-width:520px;height:auto;border-radius:12px;margin:0 0 20px;">\n`;
       s += `            <h3 style="margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;color:#0B1B33;">${T(f.naam)}</h3>\n`;
-      s += `            <p style="margin:0 0 12px;font-size:16px;line-height:1.6;color:#2A3852;">${T(f.tekst)}</p>\n`;
-      s += `            <p style="margin:0 0 28px;"><a href="${L(f.link,'feature "'+(f.naam||i+1)+'"')}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(f.linktekst||'Lees meer')}</a></p>\n\n`;
+      const fl = HL(f, 'feature "'+(f.naam||i+1)+'"');
+      s += `            <p style="margin:0 0 ${fl?12:28}px;font-size:16px;line-height:1.6;color:#2A3852;">${T(f.tekst)}</p>\n`;
+      if (fl) s += `            <p style="margin:0 0 28px;"><a href="${attr(f.link)}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(f.linktekst)}</a></p>\n`;
+      s += `\n`;
       return s;
     });
     secs.push(
@@ -221,15 +228,15 @@ ${items.join(DIVIDER).replace(/\n+$/,'')}
 
   /* NIEUWS (herhaalbaar) */
   S.nieuws.filter(n => has(n.kop) || has(n.tekst)).forEach(n => {
+    const nl = HL(n, 'nieuws "'+(n.kop||'')+'"');
     let s = `        <tr>
           <td style="background-color:#FFFFFF;border-radius:20px;padding:36px 40px;">
 ${BAR}
             <p style="margin:12px 0 4px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4286F6;">Nieuws</p>\n`;
     if (has(n.img)) s += `            <img src="${IMG(n.img)}" width="520" alt="${enc(n.kop.trim()||'Nieuws')}" style="display:block;border:0;outline:none;width:100%;max-width:520px;height:auto;border-radius:12px;margin:8px 0 20px;">\n`;
     s += `            <h2 style="margin:0 0 12px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-0.4px;color:#0B1B33;">${T(n.kop)}</h2>
-            <p style="margin:0 0 12px;font-size:16px;line-height:1.6;color:#2A3852;">${T(n.tekst)}</p>
-            <p style="margin:0;"><a href="${L(n.link,'nieuws "'+(n.kop||'')+'"')}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(n.linktekst||'Lees meer')}</a></p>
-          </td>
+            <p style="margin:0${nl?' 0 12px':''};font-size:16px;line-height:1.6;color:#2A3852;">${T(n.tekst)}</p>
+${nl ? `            <p style="margin:0;"><a href="${attr(n.link)}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(n.linktekst)}</a></p>\n` : ''}          </td>
         </tr>`;
     secs.push(s);
   });
@@ -242,7 +249,7 @@ ${BAR}
             <p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#8DB8FF;">Tip van de maand</p>
 ${has(tp.img) ? '            '+IMGTAG(tp.img, tp.kop||'Tip van de maand', 520, '8px 0 20px')+'\n' : ''}            <h2 style="margin:0 0 12px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-0.4px;color:#FFFFFF;">${T(tp.kop)}</h2>
             <p style="margin:0;font-size:16px;line-height:1.6;color:#DAE9FF;">${T(tp.tekst)}</p>\n`;
-    if (has(tp.link)) s += `            <p style="margin:12px 0 0;"><a href="${attr(tp.link)}" style="font-size:15px;font-weight:600;color:#8DB8FF;text-decoration:underline;">${T(tp.linktekst||'Lees meer')}</a></p>\n`;
+    if (HL(tp, 'de tip')) s += `            <p style="margin:12px 0 0;"><a href="${attr(tp.link)}" style="font-size:15px;font-weight:600;color:#8DB8FF;text-decoration:underline;">${T(tp.linktekst)}</a></p>\n`;
     s += `          </td>
         </tr>`;
     secs.push(s);
@@ -252,12 +259,11 @@ ${has(tp.img) ? '            '+IMGTAG(tp.img, tp.kop||'Tip van de maand', 520, '
   const cards = S.kaarten.filter(k => has(k.kop) || has(k.tekst));
   if (cards.length){
     const imgW = cards.length === 2 ? 240 : 552;
-    const cell = (k, width) => `                <td width="${width}" valign="top" style="background-color:#FFFFFF;border-radius:20px;padding:28px 24px;">
+    const cell = (k, width, kl = HL(k, 'kaart "'+(k.kop||'')+'"')) => `                <td width="${width}" valign="top" style="background-color:#FFFFFF;border-radius:20px;padding:28px 24px;">
                   <p style="margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4286F6;">${T(k.label)}</p>
 ${has(k.img) ? '                  '+IMGTAG(k.img, k.kop||k.label, imgW, '8px 0 16px')+'\n' : ''}                  <h3 style="margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;color:#0B1B33;">${T(k.kop)}</h3>
-                  <p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#2A3852;">${T(k.tekst)}</p>
-                  <a href="${L(k.link,'kaart "'+(k.kop||'')+'"')}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(k.linktekst||'Lees meer')}</a>
-                </td>`;
+                  <p style="margin:0${kl?' 0 12px':''};font-size:15px;line-height:1.55;color:#2A3852;">${T(k.tekst)}</p>
+${kl ? `                  <a href="${attr(k.link)}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(k.linktekst)}</a>\n` : ''}                </td>`;
     const inner = cards.length === 2
       ? cell(cards[0],'48%') + `\n                <td width="4%" style="font-size:0;">&nbsp;</td>\n` + cell(cards[1],'48%')
       : cell(cards[0],'100%');
@@ -379,7 +385,7 @@ function renderForm(){
 
   h += panel('Tip van de maand (optioneel)',
     inp('tip.kop','Kop') + inp('tip.tekst','Tekst',{area:1}) +
-    `<div class="row">${inp('tip.link','Link (optioneel)',{ph:'https://'})}${inp('tip.linktekst','Linktekst',{ph:'Lees meer'})}</div>` +
+    `<div class="row">${inp('tip.link','Link',{ph:'https://'})}${inp('tip.linktekst','Linktekst',{ph:'Lees meer'})}</div>` +
     inp('tip.img','Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'}));
 
   let k = `<p class="hint">Twee kaarten komen naast elkaar. Vul je er maar één in, dan wordt die over de volle breedte getoond.</p>`;
@@ -501,7 +507,7 @@ function renderChangelog(){
   return `<p class="hint">Laatste changelog: <strong>${datumNL(c.datum)}</strong>, ${c.items.length} updates. De belangrijkste staan aangevinkt.</p>
     <div class="cl-list">${lijst}</div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" data-action="cl-apply">Aangevinkte in Nieuwe functies zetten (${c.gekozen.size})</button><button type="button" class="btn-add" data-action="cl-reload">Opnieuw ophalen</button></div>
-    <p class="hint" style="margin:10px 0 0">Vul daarna per feature nog een link in en zet afbeeldingen over naar HubSpot Bestanden.</p>`;
+    <p class="hint" style="margin:10px 0 0">Wil je een link onder een feature? Vul dan link én linktekst in. Zet daarnaast afbeeldingen over naar HubSpot Bestanden.</p>`;
 }
 
 /* ============ UPDATE ============ */

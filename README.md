@@ -6,7 +6,7 @@ Een webformulier waarmee je de maandelijkse nieuwsbrief van Lyra WMS invult en d
 
 1. Open de builder in je browser.
 2. Vul de velden in. Rechts zie je meteen een preview (desktop en mobiel).
-3. Kijk bij **Check** of er nog iets ontbreekt, zoals een link of een afbeelding die niet in HubSpot staat.
+3. Kijk bij **Check** of er nog iets ontbreekt, zoals een afbeelding die niet in HubSpot staat.
 4. Klik op **Kopieer HTML** en plak het in het HTML-blok van je HubSpot-marketingmail.
 
 Wat je invult blijft bewaard in je browser. Met **Concept opslaan** download je je invoer als bestand, zodat een collega het met **Concept laden** kan openen en afmaken.
@@ -20,7 +20,7 @@ Wat je invult blijft bewaard in je browser. Met **Concept opslaan** download je 
 - Doelgroep **Prospects**: lege knop wordt automatisch "Plan een gesprek" met de Calendly-link.
 - Doelgroep **Klanten**: knoptekst en link vul je zelf in.
 - Bijzondere tekens (é, ë, &, emoji) worden automatisch omgezet naar HTML-entiteiten.
-- Ontbrekende links worden `#` en verschijnen in de check.
+- Een link verschijnt alleen als je zowel de link als de linktekst invult. Vul je er maar één in, dan laat de builder de link weg en meldt hij dat in de check.
 
 ## Changelog en blog
 
