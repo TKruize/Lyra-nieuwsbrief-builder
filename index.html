@@ -127,6 +127,7 @@ const emptyKaart   = () => ({label:'',kop:'',tekst:'',link:'',linktekst:'',img:'
 const emptyState = () => ({
   doelgroep:'Prospects', maand:'',
   hero:{kop:'',intro:'',img:''},
+  cijfers:{label:'',kop:'',cijfer:'',toelichting:'',lijstKop:'',lijst:[{naam:'',waarde:''},{naam:'',waarde:''},{naam:'',waarde:''}],subkop:'',tekst:'',link:'',linktekst:''},
   featuresKop:'', features:[emptyFeature()],
   alleUpdates:{kop:'',tekst:'',link:'',linktekst:'',img:''},
   nieuws:[emptyNieuws()],
@@ -197,6 +198,45 @@ ${has(S.hero.img) ? '            '+IMGTAG(S.hero.img, S.hero.kop||'Lyra WMS', 52
             <p style="margin:0;font-size:16px;line-height:1.6;color:#5A6B85;">${T(S.hero.intro)}</p>
           </td>
         </tr>`);
+
+  /* IN CIJFERS (optioneel, bijv. BFCM) */
+  const C = S.cijfers || {};
+  const rijen = (C.lijst||[]).filter(x => has(x.naam) || has(x.waarde));
+  if ([C.kop, C.cijfer, C.subkop, C.tekst].some(has) || rijen.length){
+    if (!has(C.kop)) w.push('Kop van de sectie In cijfers ontbreekt.');
+    let s = `        <tr>
+          <td style="background-color:#FFFFFF;border-radius:20px;padding:36px 40px;">
+${BAR}
+            <p style="margin:12px 0 4px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4286F6;">${T(has(C.label)?C.label:'In cijfers')}</p>
+            <h2 style="margin:0 0 20px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-0.4px;color:#0B1B33;">${T(C.kop)}</h2>\n`;
+    if (has(C.cijfer)) s += `            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr><td style="background-color:#EDF4FF;border-radius:16px;padding:24px 24px 22px;">
+              <p style="margin:0 0 6px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-1px;color:#4286F6;">${T(C.cijfer)}</p>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:#2A3852;">${T(C.toelichting)}</p>
+            </td></tr></table>\n`;
+    if (rijen.length){
+      if (has(C.lijstKop)) s += `            <h3 style="margin:0 0 12px;font-size:18px;line-height:1.3;font-weight:700;color:#0B1B33;">${T(C.lijstKop)}</h3>\n`;
+      s += `            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">\n`;
+      rijen.forEach((x,i) => {
+        const pct = parseFloat(String(x.waarde).replace(',','.'));
+        const bar = /%\s*$/.test(String(x.waarde).trim()) && pct > 0 && pct <= 100
+          ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0;"><tr><td width="${Math.max(1,Math.round(pct))}%" style="height:6px;line-height:6px;font-size:0;background-color:#4286F6;border-radius:3px;">&nbsp;</td><td style="height:6px;line-height:6px;font-size:0;background-color:#DDE5F1;border-radius:3px;">&nbsp;</td></tr></table>` : '';
+        s += `              <tr><td style="padding:12px 0;${i?'border-top:1px solid #DDE5F1;':''}">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+                  <td width="28" style="font-size:16px;font-weight:800;color:#4286F6;">${i+1}</td>
+                  <td style="font-size:16px;font-weight:600;color:#0B1B33;">${T(x.naam)}</td>
+                  <td align="right" style="font-size:16px;font-weight:700;color:#0B1B33;">${T(x.waarde)}</td>
+                </tr></table>${bar}
+              </td></tr>\n`;
+      });
+      s += `            </table>\n`;
+    }
+    if (has(C.subkop)) s += `            <h3 style="margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;color:#0B1B33;">${T(C.subkop)}</h3>\n`;
+    if (has(C.tekst)) s += `            <p style="margin:0;font-size:16px;line-height:1.6;color:#2A3852;">${T(C.tekst)}</p>\n`;
+    if (HL(C, 'In cijfers')) s += `            <p style="margin:12px 0 0;"><a href="${attr(C.link)}" style="font-size:15px;font-weight:600;color:#4286F6;text-decoration:underline;">${T(C.linktekst)}</a></p>\n`;
+    s += `          </td>
+        </tr>`;
+    secs.push(s);
+  }
 
   /* NIEUWE FUNCTIES */
   const feats = S.features.filter(f => has(f.naam) || has(f.tekst));
@@ -354,6 +394,15 @@ function renderForm(){
   h += panel('Changelog', renderChangelog());
 
   h += panel('Hero (verplicht)', inp('hero.kop','Kop') + inp('hero.intro','Intro (max. 2 zinnen)',{area:1}) + inp('hero.img','Afbeelding-URL (optioneel)',{ph:'https://...hubfs/...'}));
+
+  const lijst = S.cijfers.lijst.map((x,i) => `<div class="row">${inp(`cijfers.lijst.${i}.naam`,`${i+1}. Naam`,{ph:['PostNL','DHL','VVB'][i]})}${inp(`cijfers.lijst.${i}.waarde`,'Waarde',{ph:['44%','24%','8%'][i]})}</div>`).join('');
+  h += panel('In cijfers (optioneel)',
+    `<p class="hint">Voor cijfers die je wilt uitlichten, zoals een BFCM-analyse. Staat tussen de intro en Nieuwe functies. Leeg laten = blok verdwijnt.</p>` +
+    `<div class="row">${inp('cijfers.label','Label',{ph:'In cijfers'})}${inp('cijfers.kop','Kop',{ph:'Black Friday in cijfers'})}</div>` +
+    `<div class="item"><div class="item-head">Hoofdcijfer</div><div class="row">${inp('cijfers.cijfer','Cijfer',{ph:'+149%'})}${inp('cijfers.toelichting','Toelichting',{ph:'orders op Black Friday'})}</div></div>` +
+    `<div class="item"><div class="item-head">Lijst (top 3)</div>${inp('cijfers.lijstKop','Kop van de lijst',{ph:'Top 3 vervoerders'})}${lijst}<p class="hint" style="margin:0">Eindigt de waarde op %, dan komt er een balkje onder.</p></div>` +
+    `<div class="item"><div class="item-head">Toelichting</div>${inp('cijfers.subkop','Subkop')}${inp('cijfers.tekst','Tekst',{area:1})}
+      <div class="row">${inp('cijfers.link','Link',{ph:'https://'})}${inp('cijfers.linktekst','Linktekst')}</div></div>`);
 
   let f = inp('featuresKop','Kop van de sectie');
   S.features.forEach((it,i) => {

@@ -22,6 +22,16 @@ Wat je invult blijft bewaard in je browser. Met **Concept opslaan** download je 
 - Bijzondere tekens (é, ë, &, emoji) worden automatisch omgezet naar HTML-entiteiten.
 - Een link verschijnt alleen als je zowel de link als de linktekst invult. Vul je er maar één in, dan laat de builder de link weg en meldt hij dat in de check.
 
+## In cijfers (optioneel)
+
+Het blok **In cijfers** staat tussen de intro en Nieuwe functies. Gebruik het voor cijfers die je wilt uitlichten, zoals een BFCM-analyse. Je vult in:
+
+- een hoofdcijfer met een toelichting
+- een top 3. Eindigt een waarde op %, dan komt er een balkje onder.
+- een subkop met tekst
+
+Laat je alles leeg, dan verdwijnt het blok.
+
 ## Changelog en blog
 
 Begin van de maand zet de developer de updates in `changelogs/<jaar>/<maand>/<dag>/changes.json`. Daarna gebeurt dit vanzelf:
