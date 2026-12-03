@@ -26,6 +26,7 @@ Wat je invult blijft bewaard in je browser. Met **Concept opslaan** download je 
 
 Het blok **In cijfers** staat tussen de intro en Nieuwe functies. Gebruik het voor cijfers die je wilt uitlichten, zoals een BFCM-analyse. Je vult in:
 
+- een korte subtekst onder de kop (optioneel)
 - een hoofdcijfer met een toelichting
 - een top 3. Eindigt een waarde op %, dan komt er een balkje onder.
 - een subkop met tekst
